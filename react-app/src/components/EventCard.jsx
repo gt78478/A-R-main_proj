@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function EventCard({ event, isFavorite, onToggleFavorite }) {
   return (
     <article className="event-card">
@@ -12,7 +14,9 @@ function EventCard({ event, isFavorite, onToggleFavorite }) {
         </button>
       </div>
 
-      <h2 className="event-name">{event.name}</h2>
+      <h2 className="event-name">
+        <Link to={`/events/${event.id}`}>{event.name}</Link>
+      </h2>
       <p className="event-description">{event.description}</p>
 
       <div className="event-info">

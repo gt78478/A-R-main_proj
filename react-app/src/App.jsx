@@ -1,38 +1,14 @@
 import { useState } from 'react'
-import EventCard from './components/EventCard'
+import { Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
 import FavoritesPanel from './components/FavoritesPanel'
-
-const events = [
-  {
-    id: '1',
-    name: 'Городской фестиваль музыки',
-    date: '2026-09-19',
-    time: '18:00',
-    place: 'Парк Горького',
-    category: 'Музыка',
-    description: 'Выступления местных групп и оркестра на открытой сцене.',
-  },
-  {
-    id: '2',
-    name: 'Выставка современного искусства',
-    date: '2026-09-24',
-    time: '12:00',
-    place: 'Музей современного искусства',
-    category: 'Выставка',
-    description: 'Работы молодых художников и интерактивные инсталляции.',
-  },
-  {
-    id: '3',
-    name: 'Лекция о космосе',
-    date: '2026-10-02',
-    time: '19:30',
-    place: 'Библиотека имени Ленина',
-    category: 'Лекция',
-    description: 'Разговор о современных телескопах и исследовании планет.',
-  },
-]
+import Home from './pages/Home'
+import Events from './pages/Events'
+import EventPage from './pages/EventPage'
+import demoEvents from './data/events'
 
 function App() {
+  const [events] = useState(demoEvents)
   const [favorites, setFavorites] = useState([])
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false)
 
@@ -46,35 +22,44 @@ function App() {
 
   return (
     <div className="app">
-      <header className="header">
-        <a className="logo" href="/">
-          Афиша
-        </a>
-        <button
-          className="favorites-button"
-          type="button"
-          onClick={() => setIsFavoritesOpen(true)}
-        >
-          Избранное ({favorites.length})
-        </button>
-      </header>
+      <Header
+        favoritesCount={favorites.length}
+        onOpenFavorites={() => setIsFavoritesOpen(true)}
+      />
 
       <main className="main">
-        <section className="intro">
-          <h1>Мероприятия города</h1>
-          <p>Выбирайте события и добавляйте их в избранное.</p>
-        </section>
-
-        <div className="events-grid">
-          {events.map((event) => (
-            <EventCard
-              key={event.id}
-              event={event}
-              isFavorite={favorites.some((item) => item.id === event.id)}
-              onToggleFavorite={toggleFavorite}
-            />
-          ))}
-        </div>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                events={events}
+                favorites={favorites}
+                onToggleFavorite={toggleFavorite}
+              />
+            }
+          />
+          <Route
+            path="/events"
+            element={
+              <Events
+                events={events}
+                favorites={favorites}
+                onToggleFavorite={toggleFavorite}
+              />
+            }
+          />
+          <Route
+            path="/events/:id"
+            element={
+              <EventPage
+                events={events}
+                favorites={favorites}
+                onToggleFavorite={toggleFavorite}
+              />
+            }
+          />
+        </Routes>
       </main>
 
       {isFavoritesOpen && (
