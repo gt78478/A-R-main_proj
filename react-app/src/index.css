@@ -121,6 +121,41 @@ a {
   text-align: center;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid #e2ddd3;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #d8d2c6;
+  border-radius: 10px;
+  background: #fbfaf7;
+}
+
+.filters-count {
+  margin-left: auto;
+  color: #666666;
+  font-size: 14px;
+}
+
 .events-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
