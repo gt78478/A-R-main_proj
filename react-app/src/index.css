@@ -368,6 +368,17 @@ a {
   color: #202020;
 }
 
+.button.danger {
+  background: #fdeaea;
+  color: #a12626;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 @media (max-width: 720px) {
   .header {
     flex-wrap: wrap;

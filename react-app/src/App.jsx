@@ -8,7 +8,7 @@ import EventPage from './pages/EventPage'
 import demoEvents from './data/events'
 
 function App() {
-  const [events] = useState(demoEvents)
+  const [events, setEvents] = useState(demoEvents)
   const [favorites, setFavorites] = useState([])
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false)
 
@@ -18,6 +18,11 @@ function App() {
         ? current.filter((item) => item.id !== event.id)
         : [...current, event],
     )
+  }
+
+  function deleteEvent(id) {
+    setEvents((current) => current.filter((event) => event.id !== id))
+    setFavorites((current) => current.filter((event) => event.id !== id))
   }
 
   return (
@@ -56,6 +61,7 @@ function App() {
                 events={events}
                 favorites={favorites}
                 onToggleFavorite={toggleFavorite}
+                onDelete={deleteEvent}
               />
             }
           />

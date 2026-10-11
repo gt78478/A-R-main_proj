@@ -1,7 +1,8 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 
-function EventPage({ events, favorites, onToggleFavorite }) {
+function EventPage({ events, favorites, onToggleFavorite, onDelete }) {
   const { id } = useParams()
+  const navigate = useNavigate()
   const event = events.find((item) => item.id === id)
 
   if (!event) {
@@ -16,6 +17,11 @@ function EventPage({ events, favorites, onToggleFavorite }) {
   }
 
   const isFavorite = favorites.some((item) => item.id === event.id)
+
+  function handleDelete() {
+    onDelete(event.id)
+    navigate('/events')
+  }
 
   return (
     <article className="event-details">
@@ -42,13 +48,19 @@ function EventPage({ events, favorites, onToggleFavorite }) {
         </div>
       </dl>
 
-      <button
-        className={isFavorite ? 'button secondary' : 'button'}
-        type="button"
-        onClick={() => onToggleFavorite(event)}
-      >
-        {isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
-      </button>
+      <div className="actions">
+        <button
+          className={isFavorite ? 'button secondary' : 'button'}
+          type="button"
+          onClick={() => onToggleFavorite(event)}
+        >
+          {isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+        </button>
+
+        <button className="button danger" type="button" onClick={handleDelete}>
+          Удалить мероприятие
+        </button>
+      </div>
     </article>
   )
 }
