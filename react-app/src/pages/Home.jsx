@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import EventList from '../components/EventList'
+import UpcomingEvent from '../components/UpcomingEvent'
 
 function Home({ events, favorites, onToggleFavorite }) {
   return (
@@ -12,11 +12,19 @@ function Home({ events, favorites, onToggleFavorite }) {
         </Link>
       </section>
 
-      <EventList
-        events={events.slice(0, 3)}
-        favorites={favorites}
-        onToggleFavorite={onToggleFavorite}
-      />
+      <section>
+        <h2 className="section-title">Ближайшие события</h2>
+        <div className="upcoming-list">
+          {events.slice(0, 3).map((event) => (
+            <UpcomingEvent
+              key={event.id}
+              event={event}
+              isFavorite={favorites.some((item) => item.id === event.id)}
+              onToggleFavorite={onToggleFavorite}
+            />
+          ))}
+        </div>
+      </section>
     </>
   )
 }
