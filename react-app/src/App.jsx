@@ -5,6 +5,7 @@ import FavoritesPanel from './components/FavoritesPanel'
 import Home from './pages/Home'
 import Events from './pages/Events'
 import EventPage from './pages/EventPage'
+import AddEvent from './pages/AddEvent'
 import demoEvents from './data/events'
 
 function App() {
@@ -23,6 +24,10 @@ function App() {
   function deleteEvent(id) {
     setEvents((current) => current.filter((event) => event.id !== id))
     setFavorites((current) => current.filter((event) => event.id !== id))
+  }
+
+  function addEvent(event) {
+    setEvents((current) => [event, ...current])
   }
 
   return (
@@ -65,6 +70,7 @@ function App() {
               />
             }
           />
+          <Route path="/add" element={<AddEvent onAdd={addEvent} />} />
         </Routes>
       </main>
 

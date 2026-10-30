@@ -10,6 +10,7 @@ function Header({ favoritesCount, onOpenFavorites }) {
       <nav className="nav">
         <NavLink to="/">Главная</NavLink>
         <NavLink to="/events">Мероприятия</NavLink>
+        <NavLink to="/add">Добавить</NavLink>
         <a href="http://localhost:4200/calendar">Личный календарь</a>
       </nav>
 
