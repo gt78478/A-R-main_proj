@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 function EventCard({ event, isFavorite, onToggleFavorite }) {
   return (
     <article className="event-card">
+      {event.image && (
+        <img className="event-image" src={event.image} alt="" loading="lazy" />
+      )}
+
       <div className="event-card-top">
         <span className="event-category">{event.category}</span>
         <button

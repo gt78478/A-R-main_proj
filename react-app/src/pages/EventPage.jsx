@@ -31,6 +31,7 @@ function EventPage({ events, favorites, onToggleFavorite, onDelete }) {
 
       <span className="event-category">{event.category}</span>
       <h1>{event.name}</h1>
+      {event.image && <img className="event-details-image" src={event.image} alt="" />}
       <p className="event-details-description">{event.description}</p>
 
       <dl className="details-list">

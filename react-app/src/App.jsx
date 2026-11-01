@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import FavoritesPanel from './components/FavoritesPanel'
@@ -6,12 +6,29 @@ import Home from './pages/Home'
 import Events from './pages/Events'
 import EventPage from './pages/EventPage'
 import AddEvent from './pages/AddEvent'
-import demoEvents from './data/events'
+import { fetchEvents } from './api'
 
 function App() {
-  const [events, setEvents] = useState(demoEvents)
+  const [events, setEvents] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [favorites, setFavorites] = useState([])
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false)
+
+  useEffect(() => {
+    async function loadEvents() {
+      try {
+        const data = await fetchEvents()
+        setEvents(data)
+      } catch {
+        setError('Ошибка при загрузке данных')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadEvents()
+  }, [])
 
   function toggleFavorite(event) {
     setFavorites((current) =>
@@ -38,6 +55,10 @@ function App() {
       />
 
       <main className="main">
+        {loading && <p className="status">Загрузка...</p>}
+        {error && <p className="status error">{error}</p>}
+        {!loading && !error && <p className="status success">Данные успешно загружены</p>}
+
         <Routes>
           <Route
             path="/"
