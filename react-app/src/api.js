@@ -40,8 +40,12 @@ export async function fetchEvents() {
 export async function fetchEventById(id) {
   const response = await fetch(`${API_URL}/${id}`)
 
+  if (response.status === 404) {
+    return null
+  }
+
   if (!response.ok) {
-    throw new Error('Мероприятие не найдено')
+    throw new Error('Не удалось загрузить мероприятие')
   }
 
   return toEvent(await response.json())

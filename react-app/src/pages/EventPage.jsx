@@ -1,14 +1,68 @@
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { fetchEventById } from '../api'
 
 function EventPage({ events, favorites, onToggleFavorite, onDelete }) {
   const { id } = useParams()
   const navigate = useNavigate()
-  const event = events.find((item) => item.id === id)
+  const [event, setEvent] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
-  if (!event) {
+  useEffect(() => {
+    const found = events.find((item) => item.id === id)
+
+    if (found) {
+      setEvent(found)
+      setError('')
+      setLoading(false)
+      return
+    }
+
+    if (id.startsWith('local-')) {
+      setEvent(null)
+      setError('Мероприятие не найдено')
+      setLoading(false)
+      return
+    }
+
+    let isActual = true
+    setLoading(true)
+
+    fetchEventById(id)
+      .then((data) => {
+        if (!isActual) return
+
+        if (data) {
+          setEvent(data)
+          setError('')
+        } else {
+          setEvent(null)
+          setError('Мероприятие не найдено')
+        }
+      })
+      .catch(() => {
+        if (!isActual) return
+        setEvent(null)
+        setError('Ошибка при загрузке данных')
+      })
+      .finally(() => {
+        if (isActual) setLoading(false)
+      })
+
+    return () => {
+      isActual = false
+    }
+  }, [id, events])
+
+  if (loading) {
+    return <p className="status">Загрузка...</p>
+  }
+
+  if (error || !event) {
     return (
       <section className="not-found">
-        <h1>Мероприятие не найдено</h1>
+        <h1>{error || 'Мероприятие не найдено'}</h1>
         <Link className="button" to="/events">
           Вернуться к мероприятиям
         </Link>
