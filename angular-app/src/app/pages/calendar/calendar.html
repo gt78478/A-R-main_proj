@@ -1,0 +1,21 @@
+<section>
+  <div class="page-head">
+    <div>
+      <h1>Личный календарь</h1>
+      <p>Запланировано мероприятий: {{ plannedCount }}</p>
+    </div>
+  </div>
+
+  @if (items.length === 0) {
+    <p class="empty">В личном календаре пока нет мероприятий.</p>
+  } @else {
+    <ul class="calendar-list">
+      @for (item of items; track item.id) {
+        <li>
+          <strong>{{ item.name }}</strong>
+          <span>{{ item.date }} в {{ item.time }} · {{ item.place }}</span>
+        </li>
+      }
+    </ul>
+  }
+</section>
