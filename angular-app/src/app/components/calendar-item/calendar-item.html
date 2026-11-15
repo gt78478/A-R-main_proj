@@ -1,0 +1,15 @@
+<article class="calendar-item">
+  <div class="calendar-item-head">
+    <div>
+      <h2>{{ item.name }}</h2>
+      <p>{{ item.date }} в {{ item.time }} · {{ item.place }}</p>
+    </div>
+    <span class="status">{{ item.status === 'planned' ? 'Запланировано' : 'Посещено' }}</span>
+  </div>
+
+  <div class="actions">
+    <button class="button danger" type="button" (click)="remove.emit(item.id)">
+      Удалить
+    </button>
+  </div>
+</article>

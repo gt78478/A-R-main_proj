@@ -1,8 +1,11 @@
 import { Component } from '@angular/core'
+import { RouterLink } from '@angular/router'
+import { CalendarItemComponent } from '../../components/calendar-item/calendar-item'
 import { EventService } from '../../services/event.service'
 
 @Component({
   selector: 'app-calendar',
+  imports: [CalendarItemComponent, RouterLink],
   templateUrl: './calendar.html',
   styleUrl: './calendar.css',
 })
@@ -15,5 +18,9 @@ export class CalendarPage {
 
   get plannedCount() {
     return this.items.filter((item) => item.status === 'planned').length
+  }
+
+  remove(id: string) {
+    this.eventService.removeFromCalendar(id)
   }
 }

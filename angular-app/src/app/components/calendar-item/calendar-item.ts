@@ -1,0 +1,12 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core'
+import { CalendarItem } from '../../models/event.model'
+
+@Component({
+  selector: 'app-calendar-item',
+  templateUrl: './calendar-item.html',
+  styleUrl: './calendar-item.css',
+})
+export class CalendarItemComponent {
+  @Input({ required: true }) item!: CalendarItem
+  @Output() remove = new EventEmitter<string>()
+}

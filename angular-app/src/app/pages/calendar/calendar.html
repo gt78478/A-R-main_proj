@@ -4,18 +4,19 @@
       <h1>Личный календарь</h1>
       <p>Запланировано мероприятий: {{ plannedCount }}</p>
     </div>
+    <a class="button" routerLink="/calendar/add">Добавить</a>
   </div>
 
   @if (items.length === 0) {
-    <p class="empty">В личном календаре пока нет мероприятий.</p>
+    <p class="empty">
+      В личном календаре пока нет мероприятий.
+      <a routerLink="/calendar/add">Добавить мероприятие</a>
+    </p>
   } @else {
-    <ul class="calendar-list">
+    <div class="calendar-list">
       @for (item of items; track item.id) {
-        <li>
-          <strong>{{ item.name }}</strong>
-          <span>{{ item.date }} в {{ item.time }} · {{ item.place }}</span>
-        </li>
+        <app-calendar-item [item]="item" (remove)="remove($event)" />
       }
-    </ul>
+    </div>
   }
 </section>

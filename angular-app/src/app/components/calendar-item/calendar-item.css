@@ -1,0 +1,49 @@
+.calendar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e2ddd3;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.calendar-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendar-item h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.calendar-item p {
+  margin: 0;
+  color: #667066;
+  font-size: 14px;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff2cf;
+  color: #8a6500;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .calendar-item-head {
+    flex-direction: column;
+  }
+}

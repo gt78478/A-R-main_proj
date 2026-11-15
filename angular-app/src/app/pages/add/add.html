@@ -1,0 +1,38 @@
+<div class="page-head">
+  <div>
+    <h1>Добавить в календарь</h1>
+    <p>Выберите мероприятие из афиши.</p>
+  </div>
+  <a class="button secondary" routerLink="/calendar">Назад</a>
+</div>
+
+@if (loading) {
+  <p class="status">Загрузка...</p>
+}
+
+@if (error) {
+  <p class="status error">{{ error }}</p>
+}
+
+@if (!loading && !error) {
+  <form class="event-form" (ngSubmit)="addEvent()" #form="ngForm">
+    <label>
+      Мероприятие
+      <select name="eventId" [(ngModel)]="selectedId" required #eventField="ngModel">
+        <option value="">Выберите мероприятие</option>
+        @for (event of events; track event.id) {
+          <option [value]="event.id">{{ event.name }} — {{ event.date }}</option>
+        }
+      </select>
+      @if (eventField.invalid && eventField.touched) {
+        <span class="form-error">Выберите мероприятие</span>
+      }
+    </label>
+
+    <button class="button" type="submit">Добавить</button>
+  </form>
+
+  @if (message) {
+    <p class="status error">{{ message }}</p>
+  }
+}

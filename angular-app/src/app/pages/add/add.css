@@ -1,0 +1,45 @@
+.event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+  padding: 24px;
+  border: 1px solid #e2ddd3;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.event-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.event-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd8c8;
+  border-radius: 10px;
+  background: #f8faf6;
+  font-weight: 400;
+}
+
+.form-error {
+  color: #a12626;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.status {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #e9f5ea;
+  color: #256029;
+}
+
+.status.error {
+  background: #fdeaea;
+  color: #a12626;
+}
