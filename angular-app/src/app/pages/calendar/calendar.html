@@ -13,10 +13,43 @@
       <a routerLink="/calendar/add">Добавить мероприятие</a>
     </p>
   } @else {
-    <div class="calendar-list">
-      @for (item of items; track item.id) {
-        <app-calendar-item [item]="item" (remove)="remove($event)" />
+    <div class="filters">
+      <label>
+        Дата
+        <input type="date" [(ngModel)]="filterDate" />
+      </label>
+
+      <label>
+        Статус
+        <select [(ngModel)]="filterStatus">
+          <option value="all">Все</option>
+          <option value="planned">Запланированные</option>
+          <option value="visited">Посещённые</option>
+        </select>
+      </label>
+
+      <span class="filters-count">Найдено: {{ filteredItems.length }}</span>
+    </div>
+
+    <div class="date-links">
+      <span>По датам:</span>
+      @for (date of dates; track date) {
+        <a [routerLink]="['/calendar/day', date]">{{ date }}</a>
       }
     </div>
+
+    @if (filteredItems.length === 0) {
+      <p class="empty">По выбранным условиям мероприятий нет.</p>
+    } @else {
+      <div class="calendar-list">
+        @for (item of filteredItems; track item.id) {
+          <app-calendar-item
+            [item]="item"
+            (remove)="remove($event)"
+            (toggle)="toggle($event)"
+          />
+        }
+      </div>
+    }
   }
 </section>

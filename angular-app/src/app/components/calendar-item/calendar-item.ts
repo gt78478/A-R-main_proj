@@ -9,4 +9,5 @@ import { CalendarItem } from '../../models/event.model'
 export class CalendarItemComponent {
   @Input({ required: true }) item!: CalendarItem
   @Output() remove = new EventEmitter<string>()
+  @Output() toggle = new EventEmitter<string>()
 }

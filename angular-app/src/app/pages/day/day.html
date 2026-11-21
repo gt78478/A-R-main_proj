@@ -1,0 +1,24 @@
+<section>
+  <a class="back-link" routerLink="/calendar">← Весь календарь</a>
+
+  <div class="page-head">
+    <div>
+      <h1>Мероприятия на {{ date }}</h1>
+      <p>Найдено: {{ items.length }}</p>
+    </div>
+  </div>
+
+  @if (items.length === 0) {
+    <p class="empty">На эту дату мероприятий в календаре нет.</p>
+  } @else {
+    <div class="day-list">
+      @for (item of items; track item.id) {
+        <app-calendar-item
+          [item]="item"
+          (remove)="remove($event)"
+          (toggle)="toggle($event)"
+        />
+      }
+    </div>
+  }
+</section>

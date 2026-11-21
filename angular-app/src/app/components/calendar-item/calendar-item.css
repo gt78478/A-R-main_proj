@@ -36,6 +36,11 @@
   white-space: nowrap;
 }
 
+.status.visited {
+  background: #e6f4e6;
+  color: #256029;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

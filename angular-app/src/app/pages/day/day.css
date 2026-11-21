@@ -1,0 +1,11 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #2f6b3a;
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

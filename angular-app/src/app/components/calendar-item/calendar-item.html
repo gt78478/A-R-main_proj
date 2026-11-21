@@ -4,10 +4,15 @@
       <h2>{{ item.name }}</h2>
       <p>{{ item.date }} в {{ item.time }} · {{ item.place }}</p>
     </div>
-    <span class="status">{{ item.status === 'planned' ? 'Запланировано' : 'Посещено' }}</span>
+    <span class="status" [class.visited]="item.status === 'visited'">
+      {{ item.status === 'planned' ? 'Запланировано' : 'Посещено' }}
+    </span>
   </div>
 
   <div class="actions">
+    <button class="button secondary" type="button" (click)="toggle.emit(item.id)">
+      {{ item.status === 'planned' ? 'Отметить посещение' : 'Вернуть в план' }}
+    </button>
     <button class="button danger" type="button" (click)="remove.emit(item.id)">
       Удалить
     </button>
