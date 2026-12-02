@@ -13,6 +13,9 @@
     <button class="button secondary" type="button" (click)="toggle.emit(item.id)">
       {{ item.status === 'planned' ? 'Отметить посещение' : 'Вернуть в план' }}
     </button>
+    <a class="button secondary" [routerLink]="['/calendar/event', item.id]">
+      Подробнее
+    </a>
     <button class="button danger" type="button" (click)="remove.emit(item.id)">
       Удалить
     </button>

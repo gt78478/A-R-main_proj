@@ -1,0 +1,51 @@
+<section>
+  <a class="back-link" routerLink="/calendar">← Весь календарь</a>
+
+  @if (item; as calendarItem) {
+    <article class="event-details">
+      <span class="status" [class.visited]="calendarItem.status === 'visited'">
+        {{ calendarItem.status === 'planned' ? 'Запланировано' : 'Посещено' }}
+      </span>
+
+      <h1>{{ calendarItem.name }}</h1>
+      <p class="description">{{ calendarItem.description }}</p>
+
+      <dl>
+        <div>
+          <dt>Дата</dt>
+          <dd>{{ calendarItem.date }}</dd>
+        </div>
+        <div>
+          <dt>Время</dt>
+          <dd>{{ calendarItem.time }}</dd>
+        </div>
+        <div>
+          <dt>Место</dt>
+          <dd>{{ calendarItem.place }}</dd>
+        </div>
+        <div>
+          <dt>Категория</dt>
+          <dd>{{ calendarItem.category }}</dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <button class="button secondary" type="button" (click)="toggle()">
+          {{ calendarItem.status === 'planned' ? 'Отметить посещение' : 'Вернуть в план' }}
+        </button>
+        <button class="button danger" type="button" (click)="remove()">
+          Удалить из календаря
+        </button>
+        <a class="button" [href]="reactUrl" target="_blank" rel="noopener">
+          Открыть в афише React
+        </a>
+      </div>
+    </article>
+  } @else {
+    <div class="not-found">
+      <h1>Мероприятие не найдено</h1>
+      <p>В личном календаре нет записи с таким ID.</p>
+      <a class="button" routerLink="/calendar">Вернуться в календарь</a>
+    </div>
+  }
+</section>
