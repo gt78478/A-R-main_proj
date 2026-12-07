@@ -26,6 +26,15 @@
   font-weight: 400;
 }
 
+.event-form select:focus {
+  outline: 2px solid #8fc584;
+  outline-offset: 1px;
+}
+
+.event-form button {
+  align-self: flex-start;
+}
+
 .form-error {
   color: #a12626;
   font-size: 13px;

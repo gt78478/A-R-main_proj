@@ -24,7 +24,7 @@
           <option [value]="event.id">{{ event.name }} — {{ event.date }}</option>
         }
       </select>
-      @if (eventField.invalid && eventField.touched) {
+      @if (eventField.invalid && (eventField.touched || form.submitted)) {
         <span class="form-error">Выберите мероприятие</span>
       }
     </label>
