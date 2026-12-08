@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, OnInit, signal } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { Router, RouterLink } from '@angular/router'
 import { EventItem } from '../../models/event.model'
@@ -11,10 +11,10 @@ import { EventService } from '../../services/event.service'
   styleUrl: './add.css',
 })
 export class AddPage implements OnInit {
-  events: EventItem[] = []
+  events = signal<EventItem[]>([])
   selectedId = ''
-  loading = true
-  error = ''
+  loading = signal(true)
+  error = signal('')
   message = ''
 
   constructor(
@@ -25,18 +25,18 @@ export class AddPage implements OnInit {
   ngOnInit() {
     this.eventService.loadCatalog().subscribe({
       next: (events) => {
-        this.events = events
-        this.loading = false
+        this.events.set(events)
+        this.loading.set(false)
       },
       error: () => {
-        this.error = 'Ошибка при загрузке данных'
-        this.loading = false
+        this.error.set('Ошибка при загрузке данных')
+        this.loading.set(false)
       },
     })
   }
 
   addEvent() {
-    const event = this.events.find((item) => item.id === this.selectedId)
+    const event = this.events().find((item) => item.id === this.selectedId)
 
     if (!event) {
       return

@@ -56,26 +56,53 @@ export class EventService {
   private toEvent(item: any): EventItem {
     return {
       id: String(item.id),
-      name: item.title,
+      name: this.decodeEntities(item.title),
       date: item.start_date.slice(0, 10),
       time: item.start_date.slice(11, 16),
-      place: [item.venue?.venue, item.venue?.address, item.venue?.city]
-        .filter(Boolean)
-        .join(', '),
-      category: item.categories?.[0]?.name || 'Другое',
+      place: this.decodeEntities(
+        [item.venue?.venue, item.venue?.address, item.venue?.city]
+          .filter(Boolean)
+          .join(', '),
+      ),
+      category: this.decodeEntities(item.categories?.[0]?.name || 'Другое'),
       description: this.stripHtml(item.description) || 'Описание не указано',
       image: item.image?.url || '',
     }
   }
 
   private stripHtml(html = ''): string {
-    return html
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;/g, ' ')
-      .replace(/&amp;/g, '&')
-      .replace(/&quot;/g, '"')
-      .replace(/&#\d+;/g, '')
+    return this.decodeEntities(html.replace(/<[^>]+>/g, ' '))
       .replace(/\s+/g, ' ')
       .trim()
+  }
+
+  private decodeEntities(text = ''): string {
+    const entities: Record<string, string> = {
+      amp: '&',
+      quot: '"',
+      apos: "'",
+      nbsp: ' ',
+      ndash: '–',
+      mdash: '—',
+      laquo: '«',
+      raquo: '»',
+      hellip: '…',
+      rsquo: '’',
+      lsquo: '‘',
+      ldquo: '“',
+      rdquo: '”',
+    }
+
+    return text
+      .replace(/&#(\d+);/g, (_: string, code: string) =>
+        String.fromCharCode(Number(code)),
+      )
+      .replace(/&#x([0-9a-f]+);/gi, (_: string, code: string) =>
+        String.fromCharCode(parseInt(code, 16)),
+      )
+      .replace(
+        /&([a-z]+);/gi,
+        (match: string, name: string) => entities[name.toLowerCase()] || match,
+      )
   }
 }

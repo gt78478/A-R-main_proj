@@ -6,21 +6,21 @@
   <a class="button secondary" routerLink="/calendar">Назад</a>
 </div>
 
-@if (loading) {
+@if (loading()) {
   <p class="status">Загрузка...</p>
 }
 
-@if (error) {
-  <p class="status error">{{ error }}</p>
+@if (error()) {
+  <p class="status error">{{ error() }}</p>
 }
 
-@if (!loading && !error) {
+@if (!loading() && !error()) {
   <form class="event-form" (ngSubmit)="addEvent()" #form="ngForm">
     <label>
       Мероприятие
       <select name="eventId" [(ngModel)]="selectedId" required #eventField="ngModel">
         <option value="">Выберите мероприятие</option>
-        @for (event of events; track event.id) {
+        @for (event of events(); track event.id) {
           <option [value]="event.id">{{ event.name }} — {{ event.date }}</option>
         }
       </select>
