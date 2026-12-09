@@ -10,6 +10,10 @@
   <p class="status">Загрузка...</p>
 }
 
+@if (!loading() && usingBackup()) {
+  <p class="status">API недоступен — показаны сохранённые данные</p>
+}
+
 @if (error()) {
   <p class="status error">{{ error() }}</p>
 }

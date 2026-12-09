@@ -15,6 +15,7 @@ export class AddPage implements OnInit {
   selectedId = ''
   loading = signal(true)
   error = signal('')
+  usingBackup = signal(false)
   message = ''
 
   constructor(
@@ -26,6 +27,7 @@ export class AddPage implements OnInit {
     this.eventService.loadCatalog().subscribe({
       next: (events) => {
         this.events.set(events)
+        this.usingBackup.set(this.eventService.usedBackup)
         this.loading.set(false)
       },
       error: () => {

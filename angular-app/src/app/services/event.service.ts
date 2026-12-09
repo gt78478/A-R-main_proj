@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
-import { Observable, map } from 'rxjs'
+import { Observable, catchError, map, retry, timeout } from 'rxjs'
 import { CalendarItem, EventItem } from '../models/event.model'
 
 interface ApiResponse {
@@ -11,6 +11,7 @@ interface ApiResponse {
 export class EventService {
   private readonly apiUrl = 'https://demo.theeventscalendar.com/wp-json/tribe/events/v1/events'
   private calendar: CalendarItem[] = []
+  usedBackup = false
 
   constructor(private http: HttpClient) {}
 
@@ -48,9 +49,19 @@ export class EventService {
   }
 
   loadCatalog(): Observable<EventItem[]> {
-    return this.http
-      .get<ApiResponse>(`${this.apiUrl}?per_page=24`)
-      .pipe(map((data) => data.events.map((item) => this.toEvent(item))))
+    this.usedBackup = false
+
+    return this.http.get<ApiResponse>(`${this.apiUrl}?per_page=24`).pipe(
+      timeout(8000),
+      retry({ count: 1, delay: 1000 }),
+      map((data) => data.events.map((item) => this.toEvent(item))),
+      catchError(() => {
+        this.usedBackup = true
+        return this.http
+          .get<ApiResponse>('/events.json')
+          .pipe(map((data) => data.events.map((item) => this.toEvent(item))))
+      }),
+    )
   }
 
   private toEvent(item: any): EventItem {

@@ -12,6 +12,7 @@ function App() {
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [isFallback, setIsFallback] = useState(false)
   const [favorites, setFavorites] = useState([])
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false)
 
@@ -19,7 +20,8 @@ function App() {
     async function loadEvents() {
       try {
         const data = await fetchEvents()
-        setEvents(data)
+        setEvents(data.events)
+        setIsFallback(data.isFallback)
       } catch {
         setError('Ошибка при загрузке данных')
       } finally {
@@ -57,7 +59,12 @@ function App() {
       <main className="main">
         {loading && <p className="status">Загрузка...</p>}
         {error && <p className="status error">{error}</p>}
-        {!loading && !error && <p className="status success">Данные успешно загружены</p>}
+        {!loading && !error && !isFallback && (
+          <p className="status success">Данные успешно загружены</p>
+        )}
+        {!loading && isFallback && (
+          <p className="status success">API недоступен — показаны сохранённые данные</p>
+        )}
 
         <Routes>
           <Route

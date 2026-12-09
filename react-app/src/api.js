@@ -1,4 +1,6 @@
 const API_URL = 'https://demo.theeventscalendar.com/wp-json/tribe/events/v1/events'
+const TIMEOUT = 8000
+const ATTEMPTS = 2
 
 const entities = {
   amp: '&',
@@ -44,27 +46,97 @@ function toEvent(item) {
   }
 }
 
-export async function fetchEvents() {
-  const response = await fetch(`${API_URL}?per_page=24`)
+let backupPromise = null
 
-  if (!response.ok) {
-    throw new Error('Не удалось загрузить мероприятия')
+function loadBackup() {
+  if (!backupPromise) {
+    backupPromise = fetch('/events.json')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Резервные данные недоступны')
+        }
+
+        return response.json()
+      })
+      .catch((error) => {
+        backupPromise = null
+        throw error
+      })
   }
 
-  const data = await response.json()
-  return data.events.map(toEvent)
+  return backupPromise
+}
+
+async function request(url) {
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), TIMEOUT)
+
+    try {
+      return await fetch(url, { signal: controller.signal })
+    } catch (error) {
+      if (attempt === ATTEMPTS) {
+        throw error
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+}
+
+export async function fetchEvents() {
+  try {
+    const response = await request(`${API_URL}?per_page=24`)
+
+    if (!response.ok) {
+      throw new Error('Не удалось загрузить мероприятия')
+    }
+
+    const data = await response.json()
+    return { events: data.events.map(toEvent), isFallback: false }
+  } catch (apiError) {
+    let data = null
+
+    try {
+      data = await loadBackup()
+    } catch {
+      throw apiError
+    }
+
+    return { events: data.events.map(toEvent), isFallback: true }
+  }
 }
 
 export async function fetchEventById(id) {
-  const response = await fetch(`${API_URL}/${id}`)
+  try {
+    const response = await request(`${API_URL}/${id}`)
 
-  if (response.status === 404) {
-    return null
+    if (response.status === 404) {
+      return null
+    }
+
+    if (!response.ok) {
+      throw new Error('Не удалось загрузить мероприятие')
+    }
+
+    return toEvent(await response.json())
+  } catch (apiError) {
+    let data = null
+
+    try {
+      data = await loadBackup()
+    } catch {
+      throw apiError
+    }
+
+    const found = data.events.find((item) => String(item.id) === id)
+
+    if (!found) {
+      throw apiError
+    }
+
+    return toEvent(found)
   }
-
-  if (!response.ok) {
-    throw new Error('Не удалось загрузить мероприятие')
-  }
-
-  return toEvent(await response.json())
 }
